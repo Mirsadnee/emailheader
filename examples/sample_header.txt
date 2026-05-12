@@ -1,0 +1,23 @@
+Return-Path: <bounce@example.net>
+Received: from mail.example.org (mail.example.org. [93.184.216.34])
+        by mx.google.com with ESMTPS id abc123
+        for <user@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 12 Nov 2025 09:42:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce@example.net designates 93.184.216.34 as permitted sender) client-ip=93.184.216.34;
+Authentication-Results: mx.google.com;
+       spf=pass (google.com: domain of bounce@example.net designates 93.184.216.34 as permitted sender) smtp.mailfrom=bounce@example.net;
+       dkim=pass header.i=@example.net header.s=mail header.b=abc123;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=example.net
+Received: from internal-laptop.local (unknown [192.168.1.55])
+        by mail.example.org (Postfix) with ESMTPSA id 9A8B7C6D5E
+        for <user@gmail.com>; Tue, 12 Nov 2025 18:42:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; d=example.net; s=mail;
+        h=from:to:subject:date:message-id;
+        bh=dummyhash;
+        b=dummysignature
+From: "Example Sender" <sender@example.net>
+To: user@gmail.com
+Subject: Test Email Header Trace
+Date: Tue, 12 Nov 2025 18:42:13 +0100
+Message-ID: <20251112184213.12345@example.net>

@@ -1,0 +1,173 @@
+{
+  "tool": "Email Header Security Audit Pro",
+  "version": "2.0.0",
+  "generated_at": "2026-05-12 01:34:32",
+  "summary": {
+    "risk": "Looks good based on visible headers",
+    "status_counts": {
+      "PASS": 5
+    },
+    "possible_origin_ip": "93.184.216.34",
+    "received_hop_count": 2,
+    "public_ip_count": 1,
+    "all_ip_count": 2
+  },
+  "basic": {
+    "from": "Example Sender <sender@example.net>",
+    "from_domain": "example.net",
+    "to": "user@gmail.com",
+    "subject": "Test Email Header Trace",
+    "date": "Wed, 12 Nov 2025 18:42:13 +0100",
+    "return_path": "<bounce@example.net>",
+    "return_path_domain": "example.net",
+    "reply_to": "",
+    "message_id": "<20251112184213.12345@example.net>"
+  },
+  "authentication": {
+    "authentication_results_raw": [
+      "mx.google.com;       spf=pass (google.com: domain of bounce@example.net designates 93.184.216.34 as permitted sender) smtp.mailfrom=bounce@example.net;       dkim=pass header.i=@example.net header.s=mail header.b=abc123;       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=example.net"
+    ],
+    "received_spf_raw": [
+      "pass (google.com: domain of bounce@example.net designates 93.184.216.34 as permitted sender) client-ip=93.184.216.34;"
+    ],
+    "parsed_authentication_results": {
+      "raw": [
+        "mx.google.com;       spf=pass (google.com: domain of bounce@example.net designates 93.184.216.34 as permitted sender) smtp.mailfrom=bounce@example.net;       dkim=pass header.i=@example.net header.s=mail header.b=abc123;       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=example.net"
+      ],
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass",
+      "smtp_mailfrom": "bounce@example.net",
+      "header_from": "example.net",
+      "dkim_header_i": [
+        "@example.net"
+      ],
+      "dkim_domains": [
+        "example.net"
+      ],
+      "spf_client_ip": ""
+    },
+    "received_spf": {
+      "raw": "pass (google.com: domain of bounce@example.net designates 93.184.216.34 as permitted sender) client-ip=93.184.216.34;",
+      "result": "pass",
+      "client_ip": "93.184.216.34",
+      "envelope_from": ""
+    },
+    "dkim_signatures": [
+      {
+        "raw": "v=1; a=rsa-sha256; d=example.net; s=mail;        h=from:to:subject:date:message-id;        bh=dummyhash;        b=dummysignature",
+        "domain": "example.net",
+        "selector": "mail",
+        "algorithm": "rsa-sha256"
+      }
+    ]
+  },
+  "domain_alignment": {
+    "from_domain": "example.net",
+    "return_path_domain": "example.net",
+    "smtp_mailfrom_domain": "example.net",
+    "dkim_domains": [
+      "example.net"
+    ],
+    "spf_result": "pass",
+    "dkim_result": "pass",
+    "dmarc_result": "pass",
+    "spf_aligned": true,
+    "spf_alignment_note": "exact alignment",
+    "spf_aligned_pass": true,
+    "dkim_any_aligned": true,
+    "dkim_alignment_notes": [
+      "example.net: exact alignment"
+    ],
+    "dkim_aligned_pass": true,
+    "computed_dmarc_alignment": true
+  },
+  "checks": [
+    {
+      "name": "SPF",
+      "status": "PASS",
+      "details": "SPF result is pass. Envelope/smtp.mailfrom domain: example.net. Alignment: exact alignment.",
+      "recommendation": "Good. Keep SPF record strict and include only authorized senders."
+    },
+    {
+      "name": "DKIM",
+      "status": "PASS",
+      "details": "DKIM result is pass. DKIM domains: example.net. Alignment: example.net: exact alignment.",
+      "recommendation": "Good. Confirm DKIM selector rotation and keep private keys secure."
+    },
+    {
+      "name": "DMARC",
+      "status": "PASS",
+      "details": "DMARC result is pass. At least one authenticated identifier aligns with the From domain.",
+      "recommendation": "Good. A stronger DMARC policy such as quarantine or reject can reduce spoofing."
+    },
+    {
+      "name": "Received chain",
+      "status": "PASS",
+      "details": "Received chain has 2 hops. Private/internal IP indicators in 1 hop(s).",
+      "recommendation": "Read from top to bottom for newest to oldest. The oldest trusted server is most useful for origin analysis."
+    },
+    {
+      "name": "Domain alignment",
+      "status": "PASS",
+      "details": "Domain alignment passed. From domain: example.net, SPF aligned pass: yes, DKIM aligned pass: yes.",
+      "recommendation": "Good. DMARC normally passes when SPF or DKIM passes and aligns with From."
+    }
+  ],
+  "received_chain": [
+    {
+      "index": 1,
+      "order": "newest",
+      "header": "from mail.example.org (mail.example.org. [93.184.216.34])        by mx.google.com with ESMTPS id abc123        for <user@gmail.com>        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);        Tue, 12 Nov 2025 09:42:18 -0800 (PST)",
+      "ips": [
+        "93.184.216.34"
+      ],
+      "domains": [
+        "mail.example.org",
+        "93.184.216.34",
+        "mx.google.com",
+        "gmail.com"
+      ],
+      "possible_private_ip": false
+    },
+    {
+      "index": 2,
+      "order": "oldest",
+      "header": "from internal-laptop.local (unknown [192.168.1.55])        by mail.example.org (Postfix) with ESMTPSA id 9A8B7C6D5E        for <user@gmail.com>; Tue, 12 Nov 2025 18:42:15 +0100 (CET)",
+      "ips": [
+        "192.168.1.55"
+      ],
+      "domains": [
+        "internal-laptop.local",
+        "192.168.1.55",
+        "mail.example.org",
+        "gmail.com"
+      ],
+      "possible_private_ip": true
+    }
+  ],
+  "ips": [
+    {
+      "ip": "93.184.216.34",
+      "type": "Public",
+      "reverse_dns": "-",
+      "geo": "-",
+      "whois_owner": "-"
+    },
+    {
+      "ip": "192.168.1.55",
+      "type": "Private",
+      "reverse_dns": "-",
+      "geo": "-",
+      "whois_owner": "-"
+    }
+  ],
+  "origin_source": "from mail.example.org (mail.example.org. [93.184.216.34])        by mx.google.com with ESMTPS id abc123        for <user@gmail.com>        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);        Tue, 12 Nov 2025 09:42:18 -0800 (PST)",
+  "security_notes": [
+    "Gmail, Outlook, Yahoo and many providers usually hide the sender device IP.",
+    "The IP shown is often a mail server, relay, VPN, hosting provider, or spam gateway.",
+    "Received headers can be spoofed before the first trusted receiving server.",
+    "This tool evaluates visible header evidence and Authentication-Results; it does not cryptographically re-verify DKIM.",
+    "For final decisions, compare SPF, DKIM, DMARC, Received chain, and domain alignment together."
+  ]
+}

@@ -1,0 +1,91 @@
+Email Header Security Audit Pro v2.0.0
+Generated: 2026-05-12 01:34:32
+==========================================================================================
+
+EXECUTIVE SUMMARY
+------------------------------------------------------------------------------------------
+Risk: Looks good based on visible headers
+Possible origin IP: 93.184.216.34
+Received hops: 2
+Public IPs: 1
+Status counts: {'PASS': 5}
+
+BASIC EMAIL INFO
+------------------------------------------------------------------------------------------
+from: Example Sender <sender@example.net>
+from_domain: example.net
+to: user@gmail.com
+subject: Test Email Header Trace
+date: Wed, 12 Nov 2025 18:42:13 +0100
+return_path: <bounce@example.net>
+return_path_domain: example.net
+reply_to: -
+message_id: <20251112184213.12345@example.net>
+
+SECURITY CHECKS
+------------------------------------------------------------------------------------------
+[PASS] SPF
+Details: SPF result is pass. Envelope/smtp.mailfrom domain: example.net. Alignment: exact alignment.
+Recommendation: Good. Keep SPF record strict and include only authorized senders.
+
+[PASS] DKIM
+Details: DKIM result is pass. DKIM domains: example.net. Alignment: example.net: exact alignment.
+Recommendation: Good. Confirm DKIM selector rotation and keep private keys secure.
+
+[PASS] DMARC
+Details: DMARC result is pass. At least one authenticated identifier aligns with the From domain.
+Recommendation: Good. A stronger DMARC policy such as quarantine or reject can reduce spoofing.
+
+[PASS] Received chain
+Details: Received chain has 2 hops. Private/internal IP indicators in 1 hop(s).
+Recommendation: Read from top to bottom for newest to oldest. The oldest trusted server is most useful for origin
+analysis.
+
+[PASS] Domain alignment
+Details: Domain alignment passed. From domain: example.net, SPF aligned pass: yes, DKIM aligned pass: yes.
+Recommendation: Good. DMARC normally passes when SPF or DKIM passes and aligns with From.
+
+DOMAIN ALIGNMENT
+------------------------------------------------------------------------------------------
+from_domain: example.net
+return_path_domain: example.net
+smtp_mailfrom_domain: example.net
+dkim_domains: ['example.net']
+spf_result: pass
+dkim_result: pass
+dmarc_result: pass
+spf_aligned: True
+spf_alignment_note: exact alignment
+spf_aligned_pass: True
+dkim_any_aligned: True
+dkim_alignment_notes: ['example.net: exact alignment']
+dkim_aligned_pass: True
+computed_dmarc_alignment: True
+
+RECEIVED CHAIN
+------------------------------------------------------------------------------------------
+Hop 1 (newest):
+IPs: 93.184.216.34
+Domains: mail.example.org, 93.184.216.34, mx.google.com, gmail.com
+Header: from mail.example.org (mail.example.org. [93.184.216.34])        by mx.google.com with ESMTPS id abc123        for
+<user@gmail.com>        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);        Tue, 12 Nov 2025 09:42:18
+-0800 (PST)
+
+Hop 2 (oldest):
+IPs: 192.168.1.55
+Domains: internal-laptop.local, 192.168.1.55, mail.example.org, gmail.com
+Header: from internal-laptop.local (unknown [192.168.1.55])        by mail.example.org (Postfix) with ESMTPSA id 9A8B7C6D5E
+for <user@gmail.com>; Tue, 12 Nov 2025 18:42:15 +0100 (CET)
+
+IP ADDRESSES
+------------------------------------------------------------------------------------------
+93.184.216.34 | Public | RDNS: - | Geo: - | Whois: -
+192.168.1.55 | Private | RDNS: - | Geo: - | Whois: -
+
+SECURITY NOTES
+------------------------------------------------------------------------------------------
+- Gmail, Outlook, Yahoo and many providers usually hide the sender device IP.
+- The IP shown is often a mail server, relay, VPN, hosting provider, or spam gateway.
+- Received headers can be spoofed before the first trusted receiving server.
+- This tool evaluates visible header evidence and Authentication-Results; it does not cryptographically re-verify DKIM.
+- For final decisions, compare SPF, DKIM, DMARC, Received chain, and domain alignment together.
